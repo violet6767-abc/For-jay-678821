@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Verification Required</title>
+
+<style>
+
+body{
+    background:#f0f0f0;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    width:400px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Verify you are not a robot</h2>
+
+<input type="checkbox" id="check">
+
+<label for="check">
+I am not a robot
+</label>
+
+<br>
+
+<button onclick="verify()">
+Continue
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+function verify(){
+
+    if(document.getElementById("check").checked){
+
+        window.location.href = "next.html";
+
+    }
+
+    else{
+
+        document.getElementById("message").innerHTML =
+        "Please verify that you are not a robot.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

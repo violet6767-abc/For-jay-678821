@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reasons You Annoy Me</title>
+
+<style>
+
+body{
+    background:black;
+    color:#00ff41;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:40px;
+}
+
+#text{
+    font-size:24px;
+    line-height:2;
+    white-space:pre-wrap;
+}
+
+.cursor{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+#backButton{
+    display:none;
+    margin-top:40px;
+    padding:15px 30px;
+    background:black;
+    color:#00ff41;
+    border:1px solid #00ff41;
+    cursor:pointer;
+    font-family:Consolas, monospace;
+    font-size:18px;
+}
+
+#backButton:hover{
+    background:#00ff41;
+    color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<button id="backButton"
+onclick="location.href='desktop.html'">
+RETURN TO DESKTOP
+</button>
+
+<script>
+
+const message = `> opening file...
+
+> searching for reasons...
+
+> checking database...
+
+> scanning records...
+
+> searching harder...
+
+> no results found.
+
+> running secondary search...
+
+> still no results found.
+
+> file is empty.`;
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < message.length){
+
+        document.getElementById("text").innerHTML =
+        message.substring(0,i) +
+        '<span class="cursor">|</span>';
+
+        window.scrollTo(0, document.body.scrollHeight);
+
+        i++;
+
+        setTimeout(typeWriter,35);
+
+    }
+
+    else{
+
+        document.getElementById("text").innerHTML =
+        message;
+
+        document.getElementById("backButton").style.display =
+        "block";
+
+    }
+
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>

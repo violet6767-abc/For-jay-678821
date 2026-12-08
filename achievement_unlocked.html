@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Achievement Unlocked</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,0.3);
+    z-index:10;
+}
+
+h1{
+    font-size:60px;
+    color:#ffb300;
+    margin:0;
+}
+
+h2{
+    font-size:40px;
+    margin-top:20px;
+}
+
+p{
+    font-size:24px;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:#3b82f6;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    top:-20px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>ACHIEVEMENT UNLOCKED</h1>
+
+<h2>christmas present from ur loving wife</h2>
+
+<p>
+yayayay
+</p>
+
+<button onclick="location.href='desktop.html'">
+RETURN TO DESKTOP
+</button>
+
+</div>
+
+<script>
+
+function createConfetti(){
+
+    const confetti = document.createElement("div");
+
+    confetti.classList.add("confetti");
+
+    const colors = [
+        "#ff0000",
+        "#ffd700",
+        "#00ff00",
+        "#00bfff",
+        "#ff69b4",
+        "#ffffff"
+    ];
+
+    confetti.style.background =
+    colors[Math.floor(Math.random()*colors.length)];
+
+    confetti.style.left =
+    Math.random()*100 + "vw";
+
+    confetti.style.animationDuration =
+    (3 + Math.random()*4) + "s";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>{
+        confetti.remove();
+    },7000);
+
+}
+
+setInterval(createConfetti,100);
+
+</script>
+
+</body>
+</html>

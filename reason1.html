@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reasons I Love You</title>
+
+<style>
+
+body{
+    background:black;
+    color:#ff2b2b;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:40px;
+}
+
+#text{
+    font-size:24px;
+    line-height:2;
+    text-shadow:0 0 10px red;
+    white-space:pre-wrap;
+}
+
+#nextButton{
+    display:none;
+    position:fixed;
+    right:40px;
+    bottom:40px;
+
+    background:#8b0000;
+    color:white;
+
+    border:none;
+    border-radius:50px;
+
+    padding:15px 30px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+#nextButton:hover{
+    box-shadow:0 0 20px red;
+}
+
+.cursor{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<button id="nextButton"
+onclick="location.href='desktop.html'">
+click me
+</button>
+
+<script>
+
+const message = `> i love you because you are kind, you're patient and sweet.
+
+> you're funny and you always make me smile.
+
+> i love you even though you used to pmo a little bit before we really talked.
+
+> i'm so glad you texted that one day because if you didn't i wouldn't have met the loml.
+
+> i love the way you laugh and when you hold me.
+
+> my favourite spot is on your shoulder.
+
+> i love you because i feel safe with you.
+
+> i love you because you are my pretty boy.
+
+> i love everything about you, especially your eyes.
+
+> i love how comforting you are and how much you light up my life.
+
+> i love you for many more reasons but i can't possibly name them all.`;
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < message.length){
+
+        document.getElementById("text").innerHTML =
+        message.substring(0,i) +
+        '<span class="cursor">|</span>';
+
+        window.scrollTo(0, document.body.scrollHeight);
+
+        i++;
+
+        setTimeout(typeWriter,25);
+
+    }
+
+    else{
+
+        document.getElementById("text").innerHTML = message;
+
+        document.getElementById("nextButton").style.display = "block";
+
+    }
+
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Final Vault</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+#message{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    color:white;
+
+    font-size:50px;
+
+    text-align:center;
+
+    z-index:1;
+}
+
+#door{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #444,
+        #777,
+        #444
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:40px;
+
+    cursor:grab;
+
+    user-select:none;
+
+    z-index:2;
+}
+
+#handle{
+    width:120px;
+    height:120px;
+
+    border:5px solid white;
+
+    border-radius:50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="message">
+
+    ❤️ ACCESS GRANTED ❤️
+
+    <br><br>
+
+    Click below to continue.
+
+    <br><br>
+
+    <button
+    onclick="location.href='DO_NOT_OPEN.html'"
+    style="
+    font-size:30px;
+    padding:15px 40px;
+    ">
+    Final Message
+    </button>
+
+</div>
+
+<div id="door">
+
+    <div>
+
+        VAULT DOOR
+
+        <br><br>
+
+        Drag Right →
+
+        <br><br>
+
+        <div id="handle"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const door =
+document.getElementById("door");
+
+let dragging = false;
+
+door.addEventListener("mousedown", () => {
+    dragging = true;
+});
+
+document.addEventListener("mouseup", () => {
+    dragging = false;
+});
+
+document.addEventListener("mousemove", (e) => {
+
+    if(!dragging) return;
+
+    let x = e.clientX;
+
+    if(x > window.innerWidth * 0.7){
+
+        door.style.transition = "1s";
+        door.style.transform =
+        "translateX(110%)";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
